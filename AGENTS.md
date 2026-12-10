@@ -23,7 +23,7 @@ The site is an academic research homepage. It is not a software portfolio, blog,
 | Homepage                   | `_pages/about.md`                                                                       | Research identity, interests, thesis supervision.                                                  |
 | Teaching                   | `_pages/teaching.md`                                                                    |                                                                                                    |
 | Research index             | `_pages/research.md`                                                                    | Generated from `_publications/`; no manual edits needed.                                           |
-| CV                         | `_pages/cv.md`                                                                          | Unpublished until verified CV data exists (see §9).                                                |
+| CV                         | `_pages/cv.md` + `_data/cv.yml`                                                         | Experience, education, teaching (see §9).                                                          |
 | Site config, identity, SEO | `_config.yml`                                                                           | Profile IDs, Jekyll Scholar owner name, OpenGraph/Schema.org.                                      |
 | Coauthor links             | `_data/coauthors.yml`                                                                   | Verified institutional pages only.                                                                 |
 | Slides / PDFs              | `assets/pdf/`                                                                           |                                                                                                    |
@@ -139,11 +139,15 @@ Keep `_pages/about.md` short. It shows a brief research identity (one paragraph 
 ## 9. Teaching and CV
 
 - **Teaching** (`_pages/teaching.md`): per course give the official title, semester, verified role (as listed on the official TUM course page), one short research-oriented description, and the official course link. Do not copy official course descriptions and do not invent roles.
-- **CV:** `_pages/cv.md` has `published: false`. No verified structured CV exists in this repository. To enable it: add verified data to `_data/cv.yml` (al-folio CV format, rendered by `_layouts/cv.liquid`) and/or a PDF in `assets/pdf/` with `cv_pdf:`; then set `published: true` and `nav: true`. Never add placeholder or demo CV data.
+- **CV** (`/cv/`): data in `_data/cv.yml` (al-folio `time_table` format, rendered by `_layouts/cv.liquid`). Experience and education were provided by Philip Hierhager (December 2026); the Teaching section mirrors `_pages/teaching.md` and must be kept in sync with it. Rules:
+  - Only owner-provided or verified facts. Never add placeholder or demo data.
+  - Use date ranges (`Mar 2026 – present`), never durations ("10 mos"), so entries do not go stale. When a position ends, replace `present` with the end month.
+  - Publications are not duplicated in the CV; the Publications section links to `/publications/`.
+  - An optional PDF goes to `assets/pdf/` and is linked with `cv_pdf:` in `_pages/cv.md`.
 
 ## 10. Navigation, style and SEO
 
-- **Navigation:** About · Publications · Research · Teaching (plus CV once it exists). A page appears in the navbar only with `nav: true`. Do not add Blog, Projects, People, Repositories or dropdown pages unless real content exists.
+- **Navigation:** About · Publications · Research · Teaching · CV. A page appears in the navbar only with `nav: true`. Do not add Blog, Projects, People, Repositories or dropdown pages unless real content exists.
 - **Style:** concise, factual, academic, technically precise, understated. Avoid marketing language, excess adjectives, personal-branding jargon, generic AI-sounding prose and section proliferation. Do not add animations or redesign the theme.
 - **SEO:** OpenGraph and Schema.org are enabled in `_config.yml` (`serve_og_meta`, `serve_schema_org`, `og_image` = profile photo). The Schema.org block (`_includes/metadata.liquid`) emits a `ProfilePage`/`Person` record with affiliation and `sameAs` profile links. Canonical URLs (`_includes/head.liquid`) and `sitemap.xml` (jekyll-sitemap) are automatic. Every page should have a one-sentence `description`. No keyword stuffing or generic SEO filler.
 
@@ -173,7 +177,7 @@ When the owner says **"Update my website."**, do the following without further i
    - ORCID works, the TUM member page and the DSS teaching pages (<https://www.cs.cit.tum.de/en/dss/teaching/>) for courses listing Philip Hierhager under "Supervision"
    - DOI/publisher pages of preprints that arXiv shows as published
 4. Compare with the bibliography, News, Teaching and research pages.
-5. Make verified changes only (bib → News → selected set → theme page if materially relevant → Teaching).
+5. Make verified changes only (bib → News → selected set → theme page if materially relevant → Teaching → CV teaching section).
 6. Fix stale time-dependent wording: `python3 scripts/check_stale_wording.py`.
 7. Build and test (§13).
 8. Summarize the changes made, the sources used, and any uncertainties or items left for the owner.
@@ -191,7 +195,7 @@ bundle exec jekyll serve                                                     # l
 
 CI: `deploy.yml` builds on PRs and deploys `main` to GitHub Pages; `broken-links.yml` and `broken-links-site.yml` check links; `prettier.yml` checks formatting.
 
-Before finishing, check: `/`, `/publications/`, `/research/`, `/teaching/` and `/news/` render; Philip Hierhager is emphasized in author lists; the homepage shows three News items and about three selected papers; no demo/template content (Einstein, al-folio examples) is reintroduced.
+Before finishing, check: `/`, `/publications/`, `/research/`, `/teaching/`, `/cv/` and `/news/` render; Philip Hierhager is emphasized in author lists; the homepage shows three News items and about three selected papers; no demo/template content (Einstein, al-folio examples) is reintroduced.
 
 ## 14. Guardrails
 

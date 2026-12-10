@@ -2,7 +2,8 @@
 layout: about
 title: About
 permalink: /
-subtitle: Technical University of Munich
+subtitle: <a href="https://www.cs.cit.tum.de/en/dss/">Decision Sciences &amp; Systems</a>, Technical University of Munich
+description: Philip Hierhager, Technical University of Munich. Research on optimization, dynamical systems, and learning in games.
 
 profile:
   align: right
@@ -15,7 +16,7 @@ selected_papers: true
 social: true
 ---
 
-I am a researcher at the Technical University of Munich working on optimization, variational inequalities, dynamical systems, learning in games, stochastic approximation, and measure-valued methods.
+I am a PhD candidate at the Technical University of Munich. My work combines optimization and dynamical systems to study learning in games: how strategic agents adapt over time, and when the resulting dynamics converge. Recent work analyzes payoff-gradient learning in auctions and pricing games and the behavior of language model pricing agents in repeated competition.
 
 ## Research Interests
 
@@ -28,4 +29,4 @@ I am a researcher at the Technical University of Munich working on optimization,
 
 ## Thesis Supervision
 
-If you are interested in writing a Bachelor's or Master's thesis, feel free to get in contact.
+If you are interested in writing a Bachelor's or Master's thesis, feel free to get in contact. See also the [thesis topics](https://www.cs.cit.tum.de/en/dss/teaching/theses-topics/) of the Decision Sciences & Systems group.

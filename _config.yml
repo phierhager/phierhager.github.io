@@ -8,10 +8,10 @@ middle_name:
 last_name: Hierhager
 email: philip.hierhager@tum.de
 description: >
-  Researcher in optimization, dynamical systems, variational inequalities, and learning in games.
+  Philip Hierhager, Technical University of Munich. Research on optimization, dynamical systems, variational inequalities, and learning in games.
 footer_text: >
-  © Philip Hierhager. Built with al-folio and hosted on GitHub Pages.
-keywords: optimization, variational inequalities, dynamical systems, game theory, stochastic approximation
+  Built with al-folio and hosted on GitHub Pages.
+keywords: optimization, dynamical systems, variational inequalities, learning in games, game theory, stochastic approximation, online learning, algorithmic pricing
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ∇
 
@@ -39,7 +39,7 @@ repo_trophies:
 # will use title and url fields
 # Take a look to https://github.com/jekyll/jekyll-feed for more customization
 
-rss_icon: true
+rss_icon: false # no blog; the feed would be empty
 
 # -----------------------------------------------------------------------------
 # Layout
@@ -61,9 +61,15 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://phierhager.github.io/assets/img/profile_picture.jpeg # The site-wide (default for all links) Open Graph preview image
+# Used in the Schema.org Person record (see _includes/metadata.liquid). Keep to verified facts only.
+affiliation:
+  name: Technical University of Munich
+  url: https://www.tum.de/en/
+  department: Decision Sciences & Systems, Department of Computer Science
+  department_url: https://www.cs.cit.tum.de/en/dss/
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -71,7 +77,7 @@ og_image: # The site-wide (default for all links) Open Graph preview image
 
 acm_id: # your dl.acm.org/profile/id
 blogger_url: # your blogger URL
-bluesky_url: # your bluesky URL
+bluesky_url: https://bsky.app/profile/philiphierhager.bsky.social # your bluesky URL
 dblp_url: # your DBLP profile url
 discord_id: # your discord id (18-digit unique numerical identifier)
 facebook_id: # your facebook id
@@ -111,7 +117,7 @@ youtube_id: # your youtube channel id (youtube.com/@<youtube_id>)
 zotero_username: # your zotero username
 
 contact_note: >
-  If you would like to get in touch, please feel free to reach out via email or connect with me on LinkedIn. I am always open to discussing research collaborations, sharing insights, and exploring new opportunities in the field of optimization and dynamical systems.
+  The best way to reach me is by email.
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -160,7 +166,7 @@ giscus:
   lang: en
 
 # Disqus comments (DEPRECATED)
-disqus_shortname: al-folio # put your disqus shortname
+disqus_shortname: # put your disqus shortname
 # https://help.disqus.com/en/articles/1717111-what-s-a-shortname
 
 # External sources.
@@ -185,9 +191,6 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
-    permalink: /:collection/:title/
-  projects:
     output: true
     permalink: /:collection/:title/
   publications:
@@ -225,23 +228,20 @@ kramdown:
 include: ["_pages"]
 exclude:
   - bin/
-  - CONTRIBUTING.md
-  - CUSTOMIZE.md
   - Dockerfile
   - docker-compose.yml
   - docker-compose-slim.yml
-  - FAQ.md
   - Gemfile
   - Gemfile.lock
-  - INSTALL.md
   - LICENSE
-  - lighthouse_results/
+  - AGENTS.md
+  - CLAUDE.md
+  - scripts/
   - package.json
   - package-lock.json
-  - _pages/about_einstein.md
   - purgecss.config.js
   - README.md
-  - readme_preview/
+  - requirements.txt
   - vendor
 keep_files:
   - CNAME
@@ -277,6 +277,12 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # News items are short inline entries shown on the homepage and /news/; keep their stub pages out of the sitemap.
+  - scope:
+      path: ""
+      type: news
+    values:
+      sitemap: false
 
 sass:
   style: compressed
@@ -305,16 +311,17 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: [] # these tags will be displayed on the front page of your blog
+display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  # Site-owner identification: matching authors are highlighted in publication lists.
+  last_name: [Hierhager]
+  first_name: [Philip, P.]
 
   style: apa
   locale: en
@@ -341,7 +348,7 @@ enable_publication_badges:
   altmetric: true # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
   dimensions: true # Dimensions badge (Customization options: https://badge.dimensions.ai/)
   google_scholar: true # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
-  inspirehep: true # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
+  inspirehep: false # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
 
 # Filter out certain bibtex entry keywords used internally from the bib output
 filtered_bibtex_keywords:
@@ -430,7 +437,7 @@ enable_cronitor_analytics: false # enables cronitor RUM analytics
 enable_pirsch_analytics: false # enables Pirsch analytics (https://pirsch.io/)
 enable_google_verification: false # enables google site verification
 enable_bing_verification: false # enables bing site verification
-enable_masonry: true # enables automatic project cards arrangement
+enable_masonry: false # enables automatic project cards arrangement
 enable_math: true # enables math typesetting (uses MathJax)
 enable_tooltips: false # enables automatic tooltip links generated for each section titles on pages and posts
 enable_darkmode: true # enables switching between light/dark modes
@@ -626,24 +633,3 @@ third_party_libraries:
       js: "https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js"
       js_map: "https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js.map"
     version: "5.16.3"
-
-# -----------------------------------------------------------------------------
-# Get external JSON data
-# -----------------------------------------------------------------------------
-
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
-jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references

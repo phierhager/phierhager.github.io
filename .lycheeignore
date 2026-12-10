@@ -1,2 +1,4 @@
 # Returns 401 to automated requests
 https://unsplash.com
+# LinkedIn answers automated requests with HTTP 999
+https://www.linkedin.com

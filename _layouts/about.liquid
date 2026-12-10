@@ -66,11 +66,8 @@ layout: default
 
     <!-- Social -->
     {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
+      <h2>contact</h2>
+      {% include profile_links.liquid %}
     {% endif %}
 
     {% if site.newsletter.enabled and site.footer_fixed %}

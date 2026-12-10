@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Publications and preprints
+description: Publications and preprints of Philip Hierhager.
 nav: true
 nav_order: 2
 ---

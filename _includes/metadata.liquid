@@ -55,8 +55,8 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
+  <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ page.title }} | {{ title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
     <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
@@ -127,6 +127,9 @@
   {% if site.x_username %}
     {% capture link %}https://twitter.com/{{ site.x_username }}{% endcapture %}
     {% assign sameaslinks = sameaslinks | push: link %}
+  {% endif %}
+  {% if site.bluesky_url %}
+    {% assign sameaslinks = sameaslinks | push: site.bluesky_url %}
   {% endif %}
   {% if site.mastodon_username %}
     {% capture link %}https://{{ site.mastodon_username  }}{% endcapture %}
@@ -216,26 +219,42 @@
     {% capture link %}https://www.zotero.org/{{ site.zotero_username }}{% endcapture %}
     {% assign sameaslinks = sameaslinks | push: link %}
   {% endif %}
-  {% if sameaslinks != blank %}
-    {% assign sameaslinks = sameaslinks | split: '' %}
+  {% capture person_image %}{% if site.og_image %}{{ site.og_image }}{% endif %}{% endcapture %}
+  {% if page.description %}
+    {% assign schema_description = page.description %}
+  {% else %}
+    {% assign schema_description = site.description %}
+  {% endif %}
+  {% if page.title and page.url != '/' %}
+    {% capture schema_name %}{{ page.title }} | {{ title }}{% endcapture %}
+  {% else %}
+    {% assign schema_name = title %}
   {% endif %}
 
   <script type="application/ld+json">
     {
-        "author":
-        {
-            "@type": "Person",
-            "name": "{{ author_name }}"
-        },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "description": "{% if page.description %}{{ page.description }}{% else if site.description %}{{ site.description }}{% endif %}",
-        "headline": "{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}",
-        {% if sameaslinks != blank %}
-        "sameAs": {{ sameaslinks }},
-        {% endif %}
-        "name": "{{ author_name }}",
-        "@context": "https://schema.org"
+      "@context": "https://schema.org",
+      "@type": "{% if page.url == '/' %}ProfilePage{% else %}WebPage{% endif %}",
+      "url": {{ page.url | replace: 'index.html', '' | absolute_url | jsonify }},
+      "name": {{ schema_name | strip | jsonify }},
+      "description": {{ schema_description | strip | jsonify }},
+      "{% if page.url == '/' %}mainEntity{% else %}author{% endif %}": {
+        "@type": "Person",
+        "name": {{ author_name | strip | jsonify }},
+        "url": {{ '/' | absolute_url | jsonify }}{% if person_image != blank %},
+        "image": {{ person_image | jsonify }}{% endif %}{% if site.affiliation.name %},
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": {{ site.affiliation.name | jsonify }},
+          "url": {{ site.affiliation.url | jsonify }}{% if site.affiliation.department %},
+          "department": {
+            "@type": "Organization",
+            "name": {{ site.affiliation.department | jsonify }},
+            "url": {{ site.affiliation.department_url | jsonify }}
+          }{% endif %}
+        }{% endif %}{% if sameaslinks.size > 0 %},
+        "sameAs": {{ sameaslinks | jsonify }}{% endif %}
+      }
     }
   </script>
 {% endif %}

@@ -34,6 +34,8 @@ jobs:
           pip3 install --upgrade jupyter
           export JEKYLL_ENV=production
           bundle exec jekyll build
+      - name: Generate CV PDF 📄
+        run: bash scripts/build_cv_pdf.sh _site
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss

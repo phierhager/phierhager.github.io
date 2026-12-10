@@ -1,45 +1,7 @@
 # CV data rendered at /cv/ by _layouts/cv.liquid (al-folio format).
 # Source: provided by Philip Hierhager (December 2026); Teaching verified against official TUM course pages.
+# Section types: time_table, list, publications (generated from the bibliography; do not list papers here).
 # Use date ranges, not durations ("10 mos"), so entries do not go stale. See AGENTS.md §9.
-
-- title: Experience
-  type: time_table
-  contents:
-    - title: Research Assistant
-      institution: Technical University of Munich
-      year: Mar 2026 – present
-      description:
-        - Research on optimization, variational inequalities, dynamical systems, and learning in games.
-        - Current work focuses on game-theoretic learning dynamics, Lyapunov methods, stochastic approximation, and variational analysis of game-theoretic functionals on probability measures.
-    - title: Research Assistant
-      institution: Hochschule Landshut
-      year: Jul 2025 – Feb 2026
-      description:
-        - Physics-inspired reinforcement learning, with a focus on mathematical modeling, algorithmic structure, and learning dynamics.
-    - title: Machine Learning Engineer (working student)
-      institution: driveblocks
-      year: Mar 2024 – Jul 2025
-      location: Munich, Germany
-      description:
-        - Developed and optimized PyTorch-based computer vision models for embedded systems, with a focus on object detection, lane detection, model performance, and resource-efficient deployment.
-    - title: Quantum Software Engineer
-      institution: Accenture
-      year: Aug 2022 – Mar 2024
-      location: Munich, Germany
-      description:
-        - Quantum computing, optimization, machine learning, and proof-of-concept development for industrial use cases.
-    - title: Research Assistant (working student)
-      institution: Fraunhofer IKS
-      year: Jan 2022 – Apr 2022
-      location: Munich, Germany
-      description:
-        - Research on quantum-classical hybrid methods for discrete optimization, with a focus on 3-SAT, mixed-integer relaxations, and quantum annealing.
-    - title: Research Assistant (internship)
-      institution: QAR-Lab
-      year: Apr 2021 – Dec 2021
-      location: Munich, Germany
-      description:
-        - Research on quantum-classical hybrid methods for discrete optimization, with a focus on 3-SAT, mixed-integer relaxations, and quantum annealing.
 
 - title: Education
   type: time_table
@@ -80,6 +42,48 @@
       institution: Universidad de La Laguna
       year: 2020 – 2021
 
+- title: Experience
+  type: time_table
+  contents:
+    - title: Research Assistant
+      institution: Technical University of Munich
+      year: Mar 2026 – present
+      description:
+        - Research on optimization, variational inequalities, dynamical systems, and learning in games.
+        - Current work focuses on game-theoretic learning dynamics, Lyapunov methods, stochastic approximation, and variational analysis of game-theoretic functionals on probability measures.
+    - title: Research Assistant
+      institution: Hochschule Landshut
+      year: Jul 2025 – Feb 2026
+      description:
+        - Physics-inspired reinforcement learning, with a focus on mathematical modeling, algorithmic structure, and learning dynamics.
+    - title: Machine Learning Engineer (working student)
+      institution: driveblocks
+      year: Mar 2024 – Jul 2025
+      location: Munich, Germany
+      description:
+        - Developed and optimized PyTorch-based computer vision models for embedded systems, with a focus on object detection, lane detection, model performance, and resource-efficient deployment.
+    - title: Quantum Software Engineer
+      institution: Accenture
+      year: Aug 2022 – Mar 2024
+      location: Munich, Germany
+      description:
+        - Quantum computing, optimization, machine learning, and proof-of-concept development for industrial use cases.
+    - title: Research Assistant (working student)
+      institution: Fraunhofer IKS
+      year: Jan 2022 – Apr 2022
+      location: Munich, Germany
+      description:
+        - Research on quantum-classical hybrid methods for discrete optimization, with a focus on 3-SAT, mixed-integer relaxations, and quantum annealing.
+    - title: Research Assistant (internship)
+      institution: QAR-Lab
+      year: Apr 2021 – Dec 2021
+      location: Munich, Germany
+      description:
+        - Research on quantum-classical hybrid methods for discrete optimization, with a focus on 3-SAT, mixed-integer relaxations, and quantum annealing.
+
+- title: Publications and preprints
+  type: publications # rendered from _bibliography/papers.bib
+
 - title: Teaching
   type: time_table
   contents:
@@ -93,8 +97,3 @@
       year: SS 2026
       description:
         - Supervision with Prof. Martin Bichler, Kassian Köck, and Fabian Pieroth.
-
-- title: Publications
-  type: list
-  contents:
-    - See <a href="/publications/">Publications</a> for the complete list of papers and preprints.

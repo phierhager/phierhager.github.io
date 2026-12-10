@@ -140,11 +140,11 @@ Keep `_pages/about.md` short. It shows a brief research identity (one paragraph 
 ## 9. Teaching and CV
 
 - **Teaching** (`_pages/teaching.md`): per course give the official title, semester, verified role (as listed on the official TUM course page), one short research-oriented description, and the official course link. Do not copy official course descriptions and do not invent roles.
-- **CV** (`/cv/`): data in `_data/cv.yml` (al-folio `time_table` format, rendered by `_layouts/cv.liquid`). Experience and education were provided by Philip Hierhager (December 2026); the Teaching section mirrors `_pages/teaching.md` and must be kept in sync with it. Rules:
+- **CV** (`/cv/` and a PDF): one source, `_data/cv.yml`, rendered by `_layouts/cv.liquid` as a plain academic CV (dates left, entries right). Experience and education were provided by Philip Hierhager (December 2026); the Teaching section mirrors `_pages/teaching.md` and must be kept in sync with it.
+  - Section types: `time_table` (fields `title`, `institution`, `location`, `year`, `description`), `list`, and `publications`, which is generated from `_bibliography/papers.bib` by `_layouts/cv_publication.liquid` (owner in bold). Never list papers by hand in the CV.
+  - The PDF (`assets/pdf/hierhager-cv.pdf`, name set by `cv_pdf:` in `_pages/cv.md`) is printed from the built `/cv/` page by `scripts/build_cv_pdf.sh` (headless Chrome) in every CI build. It is a build artifact: never commit it, never edit it by hand. Print styles (A4) live in `_layouts/cv.liquid`.
   - Only owner-provided or verified facts. Never add placeholder or demo data.
   - Use date ranges (`Mar 2026 – present`), never durations ("10 mos"), so entries do not go stale. When a position ends, replace `present` with the end month.
-  - Publications are not duplicated in the CV; the Publications section links to `/publications/`.
-  - An optional PDF goes to `assets/pdf/` and is linked with `cv_pdf:` in `_pages/cv.md`.
 
 ## 10. Navigation, style and SEO
 
@@ -188,6 +188,7 @@ When the owner says **"Update my website."**, do the following without further i
 ```bash
 bundle config set --local path vendor/bundle && bundle install
 LANG=C.UTF-8 LC_ALL=C.UTF-8 JEKYLL_ENV=production bundle exec jekyll build   # UTF-8 locale is required by bibtex-ruby
+bash scripts/build_cv_pdf.sh _site                                          # CV PDF (needs Chrome/Chromium)
 python3 scripts/check_internal_links.py _site                                # internal links and assets
 python3 scripts/check_stale_wording.py                                       # wording policy
 npx prettier . --check                                                       # formatting (CI: prettier.yml)

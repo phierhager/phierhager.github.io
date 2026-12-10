@@ -16,7 +16,7 @@ selected_papers: true
 social: true
 ---
 
-I am a researcher at the Technical University of Munich. My work combines optimization and dynamical systems to study learning in games: how strategic agents adapt over time, and when the resulting dynamics converge. Recent work analyzes payoff-gradient learning in auctions and pricing games and the behavior of language model pricing agents in repeated competition.
+I am a PhD candidate at the Technical University of Munich. My work combines optimization and dynamical systems to study learning in games: how strategic agents adapt over time, and when the resulting dynamics converge. Recent work analyzes payoff-gradient learning in auctions and pricing games and the behavior of language model pricing agents in repeated competition.
 
 ## Research Interests
 

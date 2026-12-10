@@ -1,0 +1,32 @@
+---
+---
+{% comment %}
+  Compact citation for the CV (used by _layouts/cv.liquid via jekyll-scholar).
+  The site owner (scholar.last_name / first_name in _config.yml) is set in bold.
+{% endcomment %}
+{%- capture authors -%}
+  {%- for author in entry.author_array -%}
+    {%- assign is_self = false -%}
+    {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+      {%- assign is_self = true -%}
+    {%- endif -%}
+    {%- unless forloop.first -%}
+      {%- if forloop.last -%}
+        {%- if forloop.length > 2 %}, and {% else %} and {% endif -%}
+      {%- else %}, {% endif -%}
+    {%- endunless -%}
+    {%- if is_self -%}
+      <strong>{{ author.first }} {{ author.last }}</strong>
+    {%- else -%}
+      {{ author.first }} {{ author.last }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{{ authors }}. <em>{{ entry.title }}</em>.
+{% if entry.journal %}{{ entry.journal }}, {% elsif entry.booktitle %}{{ entry.booktitle }}, {% endif -%}
+{%- if entry.arxiv %}
+  <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv:{{ entry.arxiv }}</a>,
+{%- elsif entry.doi %}
+  <a href="https://doi.org/{{ entry.doi }}">doi:{{ entry.doi }}</a>,
+{%- endif %}
+{{ entry.year }}.

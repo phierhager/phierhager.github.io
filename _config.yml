@@ -404,7 +404,10 @@ external_links:
 # MAKE SURE imagemagick is installed and on your PATH before enabling imagemagick. In a terminal, run:
 #   convert -version
 imagemagick:
-  enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
+  # Disabled: GitHub ubuntu-latest runners no longer ship ImageMagick, so the .webp variants were never
+  # generated (404s, failing site link check). The only image is a 400x400 profile photo, so larger
+  # variants would be upscales anyway. Re-enable only together with an ImageMagick install step in CI.
+  enabled: false # enables responsive images for your site
   widths:
     - 480
     - 800

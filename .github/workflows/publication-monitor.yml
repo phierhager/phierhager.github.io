@@ -57,6 +57,7 @@ jobs:
         run: |
           pip3 install --upgrade nbconvert
           JEKYLL_ENV=production bundle exec jekyll build
+          bash scripts/build_cv_pdf.sh _site
           python3 scripts/check_internal_links.py _site
           rm -rf _site
 

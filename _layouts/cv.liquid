@@ -1,117 +1,190 @@
 ---
 layout: default
 ---
-{% unless site.data.resume %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-            ><i class="fa-solid fa-file-pdf"></i
-          ></a>
-        {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
+{% comment %}
+  Plain academic CV rendered from _data/cv.yml (see AGENTS.md §9).
+  Section types: time_table (date | entry), list, publications (from _bibliography/papers.bib).
+  The same page is printed to PDF at deploy time by scripts/build_cv_pdf.sh, so screen and print styles live here.
+{% endcomment %}
+<style>
+  .cv-academic .cv-header {
+    margin-bottom: 1.5rem;
+  }
+  .cv-academic .cv-header h1 {
+    margin-bottom: 0.25rem;
+  }
+  .cv-academic .cv-contact {
+    color: var(--global-text-color-light);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .cv-academic .cv-pdf-link {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .cv-academic .cv-section {
+    margin-top: 1.75rem;
+  }
+  .cv-academic .cv-section h2 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.9rem;
+  }
+  .cv-academic .cv-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 0.9rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cv-academic .cv-date {
+    flex: 0 0 10rem;
+    color: var(--global-text-color-light);
+  }
+  .cv-academic .cv-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .cv-academic .cv-title {
+    font-weight: 500;
+  }
+  .cv-academic .cv-body ul {
+    margin: 0.2rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.95em;
+  }
+  .cv-academic .cv-list {
+    padding-left: 1.1rem;
+  }
+  .cv-academic ol.bibliography {
+    padding-left: 1.4rem;
+  }
+  .cv-academic ol.bibliography li {
+    margin-bottom: 0.6rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  @media (max-width: 576px) {
+    .cv-academic .cv-row {
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .cv-academic .cv-date {
+      flex: none;
+    }
+  }
+  @media print {
+    @page {
+      size: A4;
+      margin: 16mm 16mm 18mm;
+    }
+    #navbar,
+    header nav,
+    footer,
+    .progress,
+    #back-to-top,
+    .back-to-top,
+    .cv-pdf-link {
+      display: none !important;
+    }
+    body {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      font-size: 10.5pt;
+      font-weight: 400;
+      color: #000;
+      background: #fff;
+    }
+    .cv-academic,
+    .cv-academic p,
+    .cv-academic li,
+    .cv-academic div {
+      font-weight: 400;
+    }
+    .cv-academic .cv-title {
+      font-weight: 500;
+    }
+    .container {
+      max-width: none !important;
+      padding: 0 !important;
+    }
+    .cv-academic a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+    .cv-academic .cv-contact,
+    .cv-academic .cv-date {
+      color: #444;
+    }
+    .cv-academic .cv-section h2 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+  }
+</style>
+
+<div class="post cv-academic">
+  <header class="cv-header">
+    <h1 class="post-title">
+      {{ site.first_name }}
+      {{ site.last_name }}
+      {% if page.cv_pdf %}
+        <a class="cv-pdf-link float-right" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}">
+          <i class="fa-solid fa-file-pdf"></i> PDF</a
+        >
       {% endif %}
-    </header>
-
-    <article>
-      <div class="cv">
-        {% for entry in site.data.cv %}
-          <a class="anchor" id="{{ entry.title }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-            <div>
-              {% if entry.type == 'list' %}
-                {% include cv/list.liquid %}
-              {% elsif entry.type == 'map' %}
-                {% include cv/map.liquid %}
-              {% elsif entry.type == 'nested_list' %}
-                {% include cv/nested_list.liquid %}
-              {% elsif entry.type == 'time_table' %}
-                {% include cv/time_table.liquid %}
-              {% elsif entry.type == 'list_groups' %}
-                {% include cv/list_groups.liquid %}
-              {% else %}
-                {{ entry.contents }}
-              {% endif %}
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    </article>
-  </div>
-{% else %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-            ><i class="fa-solid fa-file-pdf"></i
-          ></a>
-        {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
+    </h1>
+    <p class="cv-contact">
+      Curriculum vitae{% if page.cv_subtitle %} · {{ page.cv_subtitle }}{% endif -%}
+      <br>
+      {% if site.email -%}
+        <a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a> ·
       {% endif %}
-    </header>
+      <a href="{{ '/' | absolute_url }}">{{ site.url | remove_first: 'https://' }}</a>
+      {% if site.orcid_id -%}
+        · ORCID <a href="https://orcid.org/{{ site.orcid_id }}">{{ site.orcid_id }}</a>
+      {%- endif %}
+    </p>
+  </header>
 
-    <article>
-      <div class="cv">
-        {% for data in site.data.resume %}
-          {% if site.jsonresume and site.jsonresume.size > 0 %}
-            {% unless site.jsonresume contains data[0] %}
-              {% continue %}
-            {% endunless %}
-          {% endif %}
-          {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-          <a class="anchor" id="{{ data[0] }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ data[0] | capitalize }}</h3>
-            <div>
-              {% case data[0] %}
-                {% when 'basics' %}
-                  {% include resume/basics.liquid %}
-                {% when 'education' %}
-                  {% include resume/education.liquid %}
-                {% when 'work' %}
-                  {% include resume/work.liquid %}
-                {% when 'volunteer' %}
-                  {% include resume/volunteer.liquid %}
-                {% when 'projects' %}
-                  {% include resume/projects.liquid %}
-                {% when 'awards' %}
-                  {% include resume/awards.liquid %}
-                {% when 'skills' %}
-                  {% include resume/skills.liquid %}
-                {% when 'publications' %}
-                  {% include resume/publications.liquid %}
-                {% when 'languages' %}
-                  {% include resume/languages.liquid %}
-                {% when 'interests' %}
-                  {% include resume/interests.liquid %}
-                {% when 'certificates' %}
-                  {% include resume/certificates.liquid %}
-                {% when 'references' %}
-                  {% include resume/references.liquid %}
-                {% else %}
-
-              {% endcase %}
+  <article>
+    {% for section in site.data.cv %}
+      <section class="cv-section">
+        <h2>{{ section.title }}</h2>
+        {% if section.type == 'time_table' %}
+          {% for item in section.contents %}
+            <div class="cv-row">
+              <div class="cv-date">{{ item.year }}</div>
+              <div class="cv-body">
+                <div class="cv-title">{{ item.title }}</div>
+                {% if item.institution %}
+                  <div>
+                    {{ item.institution }}
+                    {%- if item.location %}, {{ item.location }}{% endif %}
+                  </div>
+                {% endif %}
+                {% if item.description %}
+                  <ul>
+                    {% for line in item.description %}
+                      <li>{{ line }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
             </div>
-          </div>
-        {% endfor %}
-      </div>
-    </article>
-  </div>
-{% endunless %}
+          {% endfor %}
+        {% elsif section.type == 'publications' %}
+          {% bibliography --group_by none --template cv_publication %}
+        {% elsif section.type == 'list' %}
+          <ul class="cv-list">
+            {% for line in section.contents %}
+              <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </article>
+</div>

@@ -1,0 +1,67 @@
+{% comment %}
+  Labelled contact and profile links for the homepage (replaces the icon row).
+  Values come from _config.yml (see AGENTS.md §3); a row is shown only if its key is set.
+  Order: email, institutional page, scholarly profiles, then code and professional networks.
+{% endcomment %}
+<table class="table table-sm table-borderless profile-links">
+  <tbody>
+    {% if site.email %}
+      <tr>
+        <th scope="row" style="width: 20%">Email</th>
+        <td>
+          <a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a>
+        </td>
+      </tr>
+    {% endif %}
+    {% if site.work_url %}
+      <tr>
+        <th scope="row">TUM</th>
+        <td style="overflow-wrap: anywhere">
+          <a href="{{ site.work_url }}">{{ site.work_url | regex_replace: '^https?://(www\.)?', '' | regex_replace: '/$', '' }}</a>
+        </td>
+      </tr>
+    {% endif %}
+    {% if site.scholar_userid %}
+      <tr>
+        <th scope="row">Google Scholar</th>
+        <td style="overflow-wrap: anywhere">
+          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+            >scholar.google.com/citations?user={{ site.scholar_userid -}}
+          </a>
+        </td>
+      </tr>
+    {% endif %}
+    {% if site.orcid_id %}
+      <tr>
+        <th scope="row">ORCID</th>
+        <td>
+          <a href="https://orcid.org/{{ site.orcid_id }}">orcid.org/{{ site.orcid_id }}</a>
+        </td>
+      </tr>
+    {% endif %}
+    {% if site.github_username %}
+      <tr>
+        <th scope="row">GitHub</th>
+        <td>
+          <a href="https://github.com/{{ site.github_username }}">github.com/{{ site.github_username }}</a>
+        </td>
+      </tr>
+    {% endif %}
+    {% if site.linkedin_username %}
+      <tr>
+        <th scope="row">LinkedIn</th>
+        <td>
+          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">linkedin.com/in/{{ site.linkedin_username }}</a>
+        </td>
+      </tr>
+    {% endif %}
+    {% if site.bluesky_url %}
+      <tr>
+        <th scope="row">Bluesky</th>
+        <td>
+          <a href="{{ site.bluesky_url }}">@{{ site.bluesky_url | split: '/' | last }}</a>
+        </td>
+      </tr>
+    {% endif %}
+  </tbody>
+</table>

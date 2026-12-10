@@ -128,6 +128,9 @@
     {% capture link %}https://twitter.com/{{ site.x_username }}{% endcapture %}
     {% assign sameaslinks = sameaslinks | push: link %}
   {% endif %}
+  {% if site.bluesky_url %}
+    {% assign sameaslinks = sameaslinks | push: site.bluesky_url %}
+  {% endif %}
   {% if site.mastodon_username %}
     {% capture link %}https://{{ site.mastodon_username  }}{% endcapture %}
     {% assign sameaslinks = sameaslinks | push: link %}

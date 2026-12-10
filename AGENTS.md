@@ -41,6 +41,7 @@ Use exactly these identifiers. Never replace them with guessed profiles, and nev
 | ORCID          | `0009-0009-9503-509X`                                                                       | `orcid_id`          |
 | Google Scholar | `6sxWm-sAAAAJ`                                                                              | `scholar_userid`    |
 | GitHub         | `phierhager`                                                                                | `github_username`   |
+| Bluesky        | `@philiphierhager.bsky.social` (<https://bsky.app/profile/philiphierhager.bsky.social>)     | `bluesky_url`       |
 | LinkedIn       | `philip-hierhager`                                                                          | `linkedin_username` |
 | TUM page       | <https://www.cs.cit.tum.de/en/dss/members/philip-hierhager/>                                | `work_url`          |
 | Affiliation    | Decision Sciences & Systems, Department of Computer Science, Technical University of Munich | `affiliation`       |
@@ -134,7 +135,7 @@ New preprint: [_Title_](https://arxiv.org/abs/YYMM.NNNNN), with Coauthor One and
 
 ## 8. Homepage rules
 
-Keep `_pages/about.md` short. It shows a brief research identity (one paragraph built around optimization, dynamical systems and learning in games), research-interest bullets (secondary topics), the three newest News items (`announcements.limit: 3`), about three selected publications, the thesis-supervision note and the contact/profile links. Do not turn the homepage into a CV, and do not add sections without strong reason.
+Keep `_pages/about.md` short. It shows a brief research identity (one paragraph built around optimization, dynamical systems and learning in games), research-interest bullets (secondary topics), the three newest News items (`announcements.limit: 3`), about three selected publications, the thesis-supervision note and a labelled list of contact/profile links (`_includes/profile_links.liquid`, filled from the identifiers in `_config.yml`, order: email, TUM page, Google Scholar, ORCID, GitHub, LinkedIn, then any further profiles such as `bluesky_url`). Do not turn the homepage into a CV, and do not add sections without strong reason.
 
 ## 9. Teaching and CV
 

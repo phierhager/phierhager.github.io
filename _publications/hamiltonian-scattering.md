@@ -1,7 +1,8 @@
 ---
-title: Hamiltonian motion on metric graphs
+title: Hamiltonian dynamics on metric graphs
 description: Defining deterministic motion through branching vertices while preserving energy and Liouville measure.
 project: hamiltonian-scattering
+theme_order: 3
 ---
 
 ## The problem

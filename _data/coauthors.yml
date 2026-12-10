@@ -1,34 +1,19 @@
-"adams":
-  - firstname: ["Edwin", "E.", "E. P.", "Edwin Plimpton"]
-    url: https://en.wikipedia.org/wiki/Edwin_Plimpton_Adams
+# Coauthor links used by _layouts/bib.liquid.
+# Key: last name in lower case with accents removed. firstname: all spellings used in _bibliography/papers.bib.
+# Only add links to official/institutional profiles that were verified.
 
-"podolsky":
-  - firstname: ["Boris", "B.", "B. Y.", "Boris Yakovlevich"]
-    url: https://en.wikipedia.org/wiki/Boris_Podolsky
+"bichler":
+  - firstname: ["Martin", "M."]
+    url: https://www.cs.cit.tum.de/en/dss/bichler/
 
-"rosen":
-  - firstname: ["Nathan", "N."]
-    url: https://en.wikipedia.org/wiki/Nathan_Rosen
+"hohener":
+  - firstname: ["Jan-Sebastian", "J.-S.", "Jan"]
+    url: https://www.cs.cit.tum.de/en/dss/members/jan-hoehener/
 
-"bach":
-  - firstname: ["Johann Sebastian", "J. S."]
-    url: https://en.wikipedia.org/wiki/Johann_Sebastian_Bach
+"kock":
+  - firstname: ["Kassian", "K."]
+    url: https://www.cs.cit.tum.de/en/dss/members/kassian-koeck/
 
-  - firstname: ["Carl Philipp Emanuel", "C. P. E."]
-    url: https://en.wikipedia.org/wiki/Carl_Philipp_Emanuel_Bach
-
-"przibram":
-  - firstname: ["Karl"]
-    url: https://link.springer.com/article/10.1007/s00016-019-00242-z
-
-"schrodinger":
-  - firstname: ["Erwin"]
-    url: https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger
-
-"lorentz":
-  - firstname: ["Hendrik Antoon"]
-    url: https://en.wikipedia.org/wiki/Hendrik_Lorentz
-
-"planck":
-  - firstname: ["Max"]
-    url: https://en.wikipedia.org/wiki/Max_Planck
+"pieroth":
+  - firstname: ["Fabian", "F.", "Fabian Raoul", "Fabian R."]
+    url: https://www.cs.cit.tum.de/en/dss/members/fabian-pieroth/

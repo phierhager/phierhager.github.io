@@ -1,0 +1,88 @@
+name: Publication monitor
+
+# Weekly check of arXiv (cross-checked with ORCID) for new or updated papers by
+# Philip Hierhager, plus a stale-wording check. Never pushes to main:
+#   verified new papers  -> pull request (bibliography + News entry) for human review
+#   report-only findings -> issue "Publication monitor report"
+# See AGENTS.md ("Automation") and scripts/check_arxiv.py.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: publication-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check arXiv and ORCID
+        id: check
+        run: python3 scripts/check_arxiv.py --report report.md
+
+      - name: Check for stale or promotional wording
+        id: wording
+        run: |
+          if python3 scripts/check_stale_wording.py --report report.md; then
+            echo "flagged=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "flagged=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Ruby (build check)
+        if: steps.check.outputs.changes == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build site (validation only)
+        if: steps.check.outputs.changes == 'true'
+        run: |
+          pip3 install --upgrade nbconvert
+          JEKYLL_ENV=production bundle exec jekyll build
+          python3 scripts/check_internal_links.py _site
+          rm -rf _site
+
+      - name: Open or update pull request
+        if: steps.check.outputs.changes == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/publication-monitor
+          delete-branch: true
+          commit-message: "Publication monitor: update bibliography and news from arXiv"
+          title: "Publication monitor: new or updated papers"
+          body-path: report.md
+          add-paths: |
+            _bibliography/papers.bib
+            _news/*.md
+            .github/publication-monitor/arxiv-state.json
+
+      - name: Open or update report issue
+        if: steps.check.outputs.changes != 'true' && (steps.check.outputs.report == 'true' || steps.wording.outputs.flagged == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Publication monitor report"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file report.md
+          else
+            gh issue create --title "$title" --body-file report.md
+          fi

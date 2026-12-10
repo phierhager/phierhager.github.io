@@ -2,6 +2,7 @@
 title: Learning in Möbius pricing games
 description: Global last-iterate convergence of payoff-gradient learning in Bayesian bidding and pricing games under symmetric self-play.
 project: moebius-pricing-games
+theme_order: 1
 ---
 
 ## The problem
@@ -23,6 +24,6 @@ The analysis concerns **symmetric self-play**: all players use a common strategy
 
 Last-iterate convergence concerns the current strategy itself. Independent, asymmetric learning remains open. The draft includes a Lean 4 formalization of every numbered result.
 
-## Upcoming presentation
+## Presentations
 
-I will present a poster on this work at the [_Optimization in AI_ workshop](https://www.ricam.oeaw.ac.at/specsem/specsem2026/workshop4/) at RICAM in Linz, Austria, from November 23–27, 2026.
+- Poster, [_Optimization in AI_ workshop](https://www.ricam.oeaw.ac.at/specsem/specsem2026/workshop4/), RICAM, Linz, Austria, November 23–27, 2026.

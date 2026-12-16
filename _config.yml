@@ -112,7 +112,7 @@ whatsapp_number: # your WhatsApp number (full phone number in international form
 wikidata_id: # your wikidata id
 wikipedia_id: # your wikipedia id (Case sensitive)
 work_url: https://www.cs.cit.tum.de/en/dss/members/philip-hierhager/ # work page URL
-x_username: # your X handle
+x_username: philiphierhager # your X handle
 youtube_id: # your youtube channel id (youtube.com/@<youtube_id>)
 zotero_username: # your zotero username
 
@@ -372,6 +372,7 @@ filtered_bibtex_keywords:
     preview,
     project,
     selected,
+    selected_order,
     slides,
     supp,
     video,

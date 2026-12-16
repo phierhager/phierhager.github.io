@@ -63,5 +63,13 @@
         </td>
       </tr>
     {% endif %}
+    {% if site.x_username %}
+      <tr>
+        <th scope="row">X</th>
+        <td>
+          <a href="https://x.com/{{ site.x_username }}">@{{ site.x_username }}</a>
+        </td>
+      </tr>
+    {% endif %}
   </tbody>
 </table>

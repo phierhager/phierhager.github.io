@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-New preprint: [_Last-Iterate Convergence of Payoff-Gradient Learning in Möbius Pricing Games_](https://arxiv.org/abs/2611.28897), with Martin Bichler and Jan-Sebastian Höhener.
+New preprint: [_Global Last-Iterate Convergence of Symmetric Gradient Play in Möbius Pricing Games_](https://arxiv.org/abs/2611.28897), with Martin Bichler and Jan-Sebastian Höhener.

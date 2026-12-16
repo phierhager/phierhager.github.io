@@ -26,7 +26,3 @@ I am a PhD candidate at the Technical University of Munich. My work combines opt
 - Stochastic approximation and online learning
 - Infinite-dimensional and measure-valued methods
 - Newtonian and Hamiltonian dynamics on metric spaces
-
-## Thesis Supervision
-
-If you are interested in writing a Bachelor's or Master's thesis, feel free to get in contact. See also the [thesis topics](https://www.cs.cit.tum.de/en/dss/teaching/theses-topics/) of the Decision Sciences & Systems group.
